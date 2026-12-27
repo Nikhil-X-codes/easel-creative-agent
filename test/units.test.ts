@@ -43,7 +43,7 @@ describe("explain", () => {
   const failure = (status: number, message = "x") =>
     explain(new AgentRequestError(Object.assign(new Error(message), { status }))).message;
   it("says what to do about each kind of failure", () => {
-    expect(failure(401)).toContain("Agent access");
+    expect(failure(401)).toContain("AGENT preset");
     expect(failure(403, "Exhausted balance")).toContain("out of credit");
     expect(failure(429)).toContain("Wait a minute");
     expect(failure(422, "bad image")).toContain("bad image");

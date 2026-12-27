@@ -4,6 +4,14 @@ Describe an image or video in a chat, and an agent makes it with you. It asks wh
 
 The one-page write-up is in [WRITEUP.md](WRITEUP.md).
 
+> **Testing status:** the app hasn't generated real media yet, because my fal account has no credit. Everything has been tested in demo mode, which runs the real SDK against a stand-in for fal's API and returns sample files. Against the real API, I have tested only that requests arrive and that a refused key or an account without credit is explained clearly.
+
+| Start | The agent asks a question |
+| - | - |
+| ![Home screen with example requests and a message box](docs/home.jpg) | ![The agent asking which visual style to use](docs/question.jpg) |
+
+Both screenshots are from demo mode.
+
 ## Scope
 
 **Version 1: in this repository**
@@ -38,7 +46,7 @@ cp .env.example .env.local
 
 Set one of these in `.env.local`:
 
-- **Real generations:** `FAL_KEY`, from the [fal dashboard](https://fal.ai/dashboard/keys). It needs the permissions of fal's **AGENT** preset. fal answers any narrower key with a 403, including the **API** preset with Agent grants added. The account needs a little credit.
+- **Real generations:** `FAL_KEY`, from the [fal dashboard](https://fal.ai/dashboard/keys). It needs the permissions of fal's **AGENT** preset. If your dashboard doesn't list that preset, as mine didn't, **Full access** passes fal's permission check. The **API** preset with Agent grants added does not. The account also needs credit: at $0, fal refuses every request.
 - **Just the interface:** `DEMO_MODE=1`. No key or credit needed. Every result is a sample file and no AI runs. Leave it empty when using a real key, because it takes priority.
 
 ```bash

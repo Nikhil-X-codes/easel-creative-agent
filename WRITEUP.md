@@ -33,9 +33,13 @@ I designed for someone who knows what they want to make but not which AI model m
 
 The hardest cut was model selection, because both reference products have it. I left it out because choosing the model is the agent's job, and anyone who cares can name one in their message.
 
+## What isn't proven yet
+
+I haven't generated real media with the app, because my fal account has no credit. I tested the full flow in demo mode, which runs the real SDK against a stand-in for fal's API. Against the real API, I confirmed that requests arrive and that a refused key or an empty balance is explained clearly. The first thing I would do with a funded key is run an image, an edit, an upload and a video, and fix whatever differs from the stand-in.
+
 ## What I learned
 
-- **Check an alpha package, not only its docs.** The newest releases of `@fal-ai/client` don't include the Agent client at all. Only the version named in the docs does, so I pinned it.
+- **Check an alpha package, not only its docs.** The newest releases of `@fal-ai/client` don't include the Agent client at all. Only the version named in the docs does, so I pinned it. The "AGENT" key preset in the docs was also missing from my dashboard.
 - **Full snapshots are easier than changes.** fal sends the whole state on every update. Replacing what's on screen made reloads, reconnects and second tabs work with the same code.
 - **One API key sees everything.** fal stores the conversations, but the key can open all of them. A public app needs its own record of who owns what, which is why there is a small database.
 - **Swapping only the network made testing cheap.** The demo mode imitates fal's API beneath the real SDK, so I could test questions, approvals and failures without spending credit.

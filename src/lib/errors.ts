@@ -23,7 +23,7 @@ export function explain(error: unknown): { status: number; message: string } {
     if (status === 401 || status === 403) {
       return {
         status: 502,
-        message: "fal refused this app's API key. Check that FAL_KEY is correct and was created with the AGENT permission preset.",
+        message: "fal refused this app's API key. Check that FAL_KEY is correct and has Agent access.",
       };
     }
     if (status === 404 || status === 410) {

@@ -38,7 +38,7 @@ cp .env.example .env.local
 
 Set one of these in `.env.local`:
 
-- **Real generations:** `FAL_KEY`, from the [fal dashboard](https://fal.ai/dashboard/keys). Choose the **AGENT** permission preset, and add a little credit.
+- **Real generations:** `FAL_KEY`, from the [fal dashboard](https://fal.ai/dashboard/keys). Give it Agent access: use the **AGENT** preset if the form offers one, otherwise keep the **API** permissions and also tick **Agent → Grants → Create**. The account needs a little credit.
 - **Just the interface:** `DEMO_MODE=1`. No key or credit needed. Every result is a sample file and no AI runs. Leave it empty when using a real key, because it takes priority.
 
 ```bash
@@ -53,7 +53,7 @@ In demo mode, words in your message choose what happens: `poster` asks a questio
 
 | Name | Needed | What it does |
 | - | - | - |
-| `FAL_KEY` | For real generations | fal API key with the AGENT preset. Only the server reads it. |
+| `FAL_KEY` | For real generations | fal API key with Agent access. Only the server reads it. |
 | `DEMO_MODE` | No | `1` uses sample media instead of fal. |
 | `DATABASE_URL` | No | Defaults to the local file `./data/easel.db`. Also accepts a `libsql://` URL. |
 | `DATABASE_AUTH_TOKEN` | With a hosted database | Token for that database. |
